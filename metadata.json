@@ -1,0 +1,6 @@
+{
+  "name": "Fresh Market",
+  "description": "Premium e-commerce platform for fresh Fish, Meat, Chicken, Prawns, Eggs, Fruits, and Vegetables based in Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

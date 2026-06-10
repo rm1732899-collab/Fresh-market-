@@ -1,0 +1,62 @@
+/* standalone stylesheet for Fresh Market Kolkata */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@450;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --primary: #9b1c1c; /* red-800 */
+  --primary-hover: #7f1d1d; /* red-900 */
+  --accent: #1e3a8a; /* blue-900 */
+  --accent-light: #eff6ff;
+  --success: #059669; /* emerald-600 */
+  --slate-900: #0f172a;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Modal and Drawers */
+.drawer-transition {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom animation for pulses and subtle glows */
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.82; }
+}
+
+.animated-glow {
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.2);
+  animation: ringPulse 2.5s infinite ease-in-out;
+}
+
+/* Selection style matching the brand */
+::selection {
+  background-color: #fca5a5;
+  color: #7f1d1d;
+}

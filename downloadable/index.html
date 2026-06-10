@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Market Kolkata - Sourced Fresh Daily</title>
+  <!-- Tailwind CSS CDN v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Standalone Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Header Section -->
+  <header class="bg-white border-b border-gray-150 sticky top-0 z-30 shadow-xs">
+    <!-- Top Announcement Bar -->
+    <div class="bg-blue-900 text-white text-[11.5px] py-2 px-4 md:px-6 flex flex-col sm:flex-row justify-between items-center gap-1.5 font-medium">
+      <div class="flex items-center gap-4">
+        <span class="hover:text-red-400 font-mono transition-colors">📞 Order Hotline: +91 80134 22821</span>
+        <span class="hidden md:inline font-mono">📍 Jadavpur, Kolkata Sourcing Hub</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="bg-red-600 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded animate-pulse">
+          Same Day Express Delivery
+        </span>
+        <span class="hidden sm:inline">Free Delivery Above ₹500</span>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Branded Logo -->
+      <div class="flex items-center justify-between w-full md:w-auto">
+        <div class="flex flex-col cursor-pointer" onclick="window.location.reload()">
+          <h1 class="text-xl md:text-2xl font-black text-blue-900 tracking-tight leading-none uppercase font-display">
+            <span class="text-red-650">FRESH</span> MARKET
+          </h1>
+          <span class="font-mono text-[9px] text-gray-500 font-black tracking-widest mt-1 uppercase">সরাসরি বাজার থেকে</span>
+        </div>
+
+        <!-- Mobile Buttons -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button onclick="toggleWishlistDrawer(true)" class="p-2 text-gray-600 hover:bg-slate-100 rounded-xl relative">
+            ❤️ <span id="mobile-wishlist-badge" class="bg-red-600 text-white text-[9px] font-mono font-black w-4 h-4 rounded-full flex items-center justify-center absolute -top-0.5 -right-0.5">0</span>
+          </button>
+          <button onclick="toggleCartDrawer(true)" class="p-2 text-blue-900 bg-blue-50 hover:bg-blue-100 rounded-xl relative flex items-center gap-1">
+            🛒 <span id="mobile-cart-badge" class="bg-red-650 text-white text-[9px] font-mono font-black w-4 h-4 rounded-full flex items-center justify-center absolute -top-0.5 -right-0.5">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Search input -->
+      <div class="w-full md:max-w-md relative">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search fish, premium meat, organic vegetables... (English/বাংলা)"
+          oninput="handleLiveSearch(event)"
+          class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 focus:border-red-500 rounded-2xl px-11 py-2.5 text-xs text-slate-800 focus:ring-1 focus:ring-red-500 outline-none transition-all font-medium"
+        />
+        <span class="absolute left-4.5 top-3 text-slate-400 text-sm">🔍</span>
+      </div>
+
+      <!-- Header actions desktop -->
+      <div class="hidden md:flex items-center gap-4.5 text-xs font-bold text-gray-700">
+        <button onclick="openTrackerStandalone()" class="hover:text-blue-900 cursor-pointer flex items-center gap-1 mr-2 bg-slate-50 border px-3 py-1.5 rounded-xl">
+          📊 Track Orders
+        </button>
+        
+        <button onclick="toggleWishlistDrawer(true)" class="hover:text-red-600 cursor-pointer flex items-center gap-1">
+          ❤️ Wishlist (<span id="desktop-wishlist-count" class="font-mono">0 items</span>)
+        </button>
+
+        <!-- Dynamic authenticated auth widget -->
+        <div id="auth-widget-container" class="border border-gray-200 rounded-2xl px-3 py-1.5 bg-slate-50 hover:bg-red-50/20 transition cursor-pointer">
+          <!-- Populated by script.js -->
+        </div>
+
+        <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-2xl cursor-pointer shadow-xs">
+          🛒 Checkout (<span id="desktop-cart-count" class="font-mono">0 items</span>) - <span id="desktop-cart-total" class="font-mono">₹0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider -->
+  <section class="relative h-[220px] md:h-[280px] bg-slate-900 overflow-hidden text-white flex items-center">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1534080391025-a47d05540579?auto=format&fit=crop&q=80&w=1200" alt="Fresh Fish Bazaar" class="w-full h-full object-cover opacity-60" />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/40 to-transparent"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 md:px-6 w-full relative z-10 space-y-2 md:space-y-3">
+      <span class="bg-red-600 text-white font-black text-[9px] tracking-widest px-2.5 py-0.5 rounded-sm uppercase inline-block">
+        Kolkata Direct Sourcing
+      </span>
+      <h2 class="text-xl md:text-3xl font-black tracking-tight leading-tight uppercase font-display max-w-lg">
+        Ganges River Fish, Tender Meat & Organic Veggies
+      </h2>
+      <p class="text-xs text-gray-300 max-w-md font-medium">
+        Vacuum sealed fresh products procured at early morning auctions, vacuum prepped, and delivered within Kolkata same day.
+      </p>
+    </div>
+  </section>
+
+  <!-- Categories Navigation Pills -->
+  <div class="bg-white border-b border-gray-200 py-3.5 sticky top-[110px] md:top-[120px] z-20 overflow-x-auto shadow-xs">
+    <div id="categories-nav" class="max-w-7xl mx-auto px-4 md:px-6 flex gap-2 w-full">
+      <!-- Generated by script.js -->
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-6 py-6 space-y-6">
+    <div class="bg-orange-50 border border-orange-200 p-3 rounded-2xl flex items-center gap-2 text-xs font-bold text-orange-900">
+      <span>⏰</span>
+      <span>NEXT COLD DISPATCH: Morning Batch (8:00 AM - 11:00 AM) and Evening Batch (5:00 PM - 10:00 PM) guaranteed.</span>
+    </div>
+
+    <!-- Product Showcase grid description header -->
+    <div class="flex justify-between items-baseline">
+      <div>
+        <h2 class="text-base font-black text-slate-900 uppercase tracking-tight flex items-center gap-1.5 font-display">
+          Sourced Fresh Daily সদ্য তাজা ও খাঁটি
+        </h2>
+        <p class="text-[11px] text-gray-400">Procured under rigorous cold storage hygiene checks.</p>
+      </div>
+      <button onclick="resetFilters()" class="text-xs text-blue-900 font-bold hover:underline cursor-pointer">
+        Reset Search
+      </button>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="products-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <!-- Populated dynamically by script.js -->
+    </div>
+
+    <!-- Verified Review Block -->
+    <section class="bg-white border rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="text-center max-w-md mx-auto space-y-1">
+        <h3 class="font-black text-slate-900 uppercase text-sm font-display">Kolkata Direct Feedbacks</h3>
+        <p class="text-xs text-gray-500">Verified buyers from Jadavpur, Santoshpur, Garia & Tollygunge.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-slate-50 p-4 border rounded-2xl text-xs space-y-1.5 font-medium">
+          <p class="font-bold text-slate-800">Srabanti Chatterjee <span class="text-[10px] text-gray-400 font-mono">| Santoshpur</span></p>
+          <p class="text-amber-500">⭐⭐⭐⭐⭐</p>
+          <p class="text-gray-600">"Pabda fish was super clean, fresh and buttery. Delivered in the morning exact time."</p>
+        </div>
+        <div class="bg-slate-50 p-4 border rounded-2xl text-xs space-y-1.5 font-medium">
+          <p class="font-bold text-slate-800">Rahul Mukherjee <span class="text-[10px] text-gray-400 font-mono">| Jadavpur Station</span></p>
+          <p class="text-amber-500">⭐⭐⭐⭐⭐</p>
+          <p class="text-gray-600">"Amazing Goat Meat cuts. Extremely soft, lean pieces. Packaging was top-notch with ice gel."</p>
+        </div>
+        <div class="bg-slate-50 p-4 border rounded-2xl text-xs space-y-1.5 font-medium">
+          <p class="font-bold text-slate-800">Mousumi Sen <span class="text-[10px] text-gray-400 font-mono">| Garia Crossing</span></p>
+          <p class="text-amber-500">⭐⭐⭐⭐⭐</p>
+          <p class="text-gray-600">"I order eggs and fresh ridge gourd twice a week. Sourced directly from farms, taste is natural."</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 border-t-4 border-red-600 text-xs py-10 space-y-8 font-medium">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <h3 class="text-white font-black uppercase text-sm font-display tracking-tight"><span class="text-red-500">FRESH</span> MARKET</h3>
+        <p class="text-[11px] leading-relaxed text-slate-400">
+          Premium graded seafood, lean meats, and organic regional vegetables dispatched straight from our Kolkata Jadavpur sourcing hub.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-black uppercase tracking-wider mb-3">Delivery Slates</h4>
+        <ul class="space-y-1.5 text-[11px]">
+          <li>🌅 Morning: 8:00 AM - 11:00 AM</li>
+          <li>🌆 Evening: 5:00 PM - 10:00 PM</li>
+          <li class="text-red-400 italic font-semibold">* Order before 2 PM for same-day delivery.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-black uppercase tracking-wider mb-3">Sourcing Policies</h4>
+        <ul class="space-y-1 text-[11px] text-slate-400">
+          <li>• Free delivery above ₹500</li>
+          <li>• Delivery fee below ₹500: ₹40</li>
+          <li>• 100% Cash on Delivery supported</li>
+          <li>• Hygienic Vacuum Cold prepped packing</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-black uppercase tracking-wider mb-3">Hub & Inquiries</h4>
+        <p class="text-[11px] text-slate-350">
+          Jadavpur Sourcing Center, Kolkata, WB - 700032<br>
+          📞 Phone: +91 80134 22821<br>
+          ✉️ support@freshmarket.in
+        </p>
+      </div>
+    </div>
+    <div class="bg-slate-950 py-4 text-center text-slate-500 text-[10px] border-t border-slate-800">
+      <p>© 2026 Fresh Market Kolkata Standalone Build. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Order Widget WhatsApp -->
+  <a id="floating-whatsapp-widget" href="#" target="_blank" class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-5 rounded-full shadow-2xl flex items-center gap-2 cursor-pointer transition transform hover:scale-105 active:scale-95 text-xs text-center">
+    💬 Order on WhatsApp
+  </a>
+
+  <!-- ================= OVERLAYS, MODALS & DRAWERS ================= -->
+
+  <!-- SHOPPING CART BASKET DRAWER -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex justify-end hidden">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between">
+      <div class="p-4 border-b flex items-center justify-between">
+        <h2 class="text-sm font-black text-gray-900 uppercase font-display">🛒 Your Sourced Basket</h2>
+        <button onclick="toggleCartDrawer(false)" class="p-1 text-gray-400 hover:text-red-500 text-lg cursor-pointer">✕</button>
+      </div>
+
+      <!-- list products -->
+      <div id="cart-list-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Generated by scripts -->
+      </div>
+
+      <!-- summary calculators -->
+      <div id="cart-summary-block" class="p-4 border-t bg-slate-50 space-y-4 text-xs font-semibold">
+        <!-- promo coupon apply form -->
+        <form onsubmit="applyCouponCode(event)" class="flex gap-2">
+          <input type="text" id="coupon-input" placeholder="Coupon (e.g. FRESH50)" class="flex-1 border rounded-xl px-3 py-1.5 uppercase font-mono font-bold bg-white" />
+          <button type="submit" class="bg-slate-800 hover:bg-slate-700 text-white px-4 rounded-xl font-bold text-xs cursor-pointer">Apply</button>
+        </form>
+        <p id="coupon-error-p" class="text-[10px] text-red-500 font-mono"></p>
+        <div id="coupon-promo-applied"></div>
+
+        <div class="space-y-1 border-b pb-3 text-slate-600 text-[11px] leading-tight">
+          <div class="flex justify-between"><span>Subtotal:</span><span id="calc-subtotal" class="font-mono">₹0</span></div>
+          <div id="calc-discount-row" class="hidden flex justify-between text-emerald-700 font-bold"><span>Discount:</span><span id="calc-discount" class="font-mono">₹0</span></div>
+          <div class="flex justify-between"><span>Delivery:</span><span id="calc-delivery" class="font-mono">₹0</span></div>
+        </div>
+
+        <div class="flex justify-between items-baseline font-black text-slate-900">
+          <span>Grand Sourced Total:</span>
+          <span id="calc-grand" class="text-lg font-mono text-red-650">₹0</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openCheckoutModal()" class="bg-red-650 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-center cursor-pointer">
+            Confirm Checkout
+          </button>
+          <a id="cart-drawer-whatsapp-btn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-center flex items-center justify-center gap-1">
+            WhatsApp Order
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div id="wishlist-drawer-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex justify-end hidden">
+    <div class="bg-white w-full max-w-sm h-full shadow-2xl flex flex-col justify-between">
+      <div class="p-4 border-b flex items-center justify-between">
+        <h2 class="text-sm font-black text-gray-900 uppercase font-display">❤️ Wishlisted Items</h2>
+        <button onclick="toggleWishlistDrawer(false)" class="p-1 text-gray-400 hover:text-red-500 text-lg cursor-pointer">✕</button>
+      </div>
+      <div id="wishlist-list-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Generated inside scripts -->
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORIC ORDER TRACKER MODAL -->
+  <div id="tracker-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 relative shadow-2xl space-y-4">
+      <button onclick="closeTrackerModal()" class="absolute top-4 right-4 text-gray-400 hover:text-red-600 text-lg cursor-pointer">✕</button>
+      <h3 class="font-black text-slate-900 uppercase text-md border-b pb-2 font-display">📊 Local Browser Order History</h3>
+      <div id="tracker-orders-body" class="max-h-72 overflow-y-auto space-y-3 pr-1">
+        <!-- Populated via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT DISPATCH DETAIL FORM MODAL -->
+  <div id="checkout-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-red-650 text-lg cursor-pointer">✕</button>
+      <h2 class="text-base font-black text-slate-900 uppercase mb-4 pb-2 border-b font-display">🏠 Confirm Dispatch Details</h2>
+
+      <form onsubmit="submitStandaloneOrder(event)" class="space-y-4 text-xs font-semibold">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-gray-400 uppercase">Customer Full Name *</label>
+            <input type="text" id="checkout-name-input" required class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50" placeholder="Joydip Roy" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-gray-400 uppercase">Registered Mobile *</label>
+            <input type="tel" id="checkout-mobile-input" required class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50" placeholder="80134 22821" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] text-gray-400 uppercase">Sourced Delivery address *</label>
+          <input type="text" id="checkout-address-input" required class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50" placeholder="Flat 2C, Jadavpur Crossing, Kolkata" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-gray-400 uppercase">Landmark (Optional)</label>
+            <input type="text" id="checkout-landmark-input" class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50" placeholder="Opposite Jadavpur Police Station" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-gray-400 uppercase">Delivery Slot Time *</label>
+            <select id="checkout-slot-input" required class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50 font-sans font-medium">
+              <option value="Morning Slot (08:00 AM - 11:00 AM)">Morning Slot (08:00 AM - 11:00 AM)</option>
+              <option value="Evening Slot (05:00 PM - 10:00 PM)">Evening Slot (05:00 PM - 10:00 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <p class="block text-[10px] text-gray-400 uppercase mb-2">Secure Payment Mode preferred</p>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="border p-2.5 rounded-xl cursor-pointer block text-center bg-white hover:bg-slate-50">
+              <input type="radio" name="checkout_payment" value="COD" checked class="mr-1 accent-red-600" />
+              <div class="font-bold text-[11px]">COD</div>
+              <div class="text-[8.5px] text-gray-400">Cash on Hand</div>
+            </label>
+            <label class="border p-2.5 rounded-xl cursor-pointer block text-center bg-white hover:bg-slate-50">
+              <input type="radio" name="checkout_payment" value="UPI" class="mr-1 accent-red-600" />
+              <div class="font-bold text-[11px]">UPI</div>
+              <div class="text-[8.5px] text-gray-400">Instant QR</div>
+            </label>
+            <label class="border p-2.5 rounded-xl cursor-pointer block text-center bg-white hover:bg-slate-50">
+              <input type="radio" name="checkout_payment" value="Razorpay" class="mr-1 accent-red-600" />
+              <div class="font-bold text-[11px]">Razorpay</div>
+              <div class="text-[8.5px] text-gray-400">Secure PG</div>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-red-650 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-center cursor-pointer mt-2 text-xs">
+          Confirm and Book Delivery Slot
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS RECEIPT MODAL -->
+  <div id="success-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl relative">
+      <button onclick="closeSuccessModal()" class="absolute top-4 right-4 text-gray-400 hover:text-slate-800 cursor-pointer">✕</button>
+      
+      <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl animate-bounce">
+        ✔
+      </div>
+      
+      <div>
+        <h3 class="font-black text-slate-900 uppercase text-md font-display">Order Successful!</h3>
+        <p class="text-[10px] font-mono font-bold text-red-600 mt-0.5">TRACK ID: <span id="receipt-id">N/A</span></p>
+        <p class="text-[11px] text-gray-400 mt-1">Your premium same-day slot is prepped & preserved.</p>
+      </div>
+
+      <div class="bg-slate-50 border rounded-xl p-3 text-left space-y-1 text-[11px] font-medium leading-relaxed">
+        <div class="flex justify-between"><span>Scheduled Slot:</span><span id="receipt-slot" class="font-bold"></span></div>
+        <div class="flex justify-between"><span>Prepped Date:</span><span id="receipt-date" class="font-bold"></span></div>
+        <div class="flex justify-between"><span>Recipient Name:</span><span id="receipt-name" class="font-bold"></span></div>
+        <div class="flex justify-between"><span>Grand Total:</span><span id="receipt-total" class="font-mono text-red-650 font-bold"></span></div>
+        <div class="flex justify-between"><span>Payment preferred:</span><span id="receipt-method" class="font-bold uppercase text-blue-900"></span></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <a id="receipt-whatsapp-link" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-center text-xs">
+          💬 Confirm WhatsApp
+        </a>
+        <button onclick="closeSuccessModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl text-xs">
+          Dismiss
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECURE AUTH SMS OTP MODAL -->
+  <div id="auth-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 relative shadow-2xl space-y-4">
+      <button onclick="toggleAuthModal(false)" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 cursor-pointer">✕</button>
+      <h3 class="font-black text-slate-900 uppercase text-sm font-display leading-tight">🔐 Secure SMS Verification</h3>
+      <p class="text-[11px] text-gray-400 leading-normal">Kolkata fresh market accounts utilize OTP code bypass for premium instant bookings.</p>
+      
+      <form onsubmit="handleSendOTPForm(event)" class="space-y-3.5 text-xs font-semibold">
+        <div>
+          <label class="block text-[10px] text-gray-500 uppercase">Input Customer Full Name (Optional)</label>
+          <input type="text" id="login-name-input" class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50" placeholder="e.g. Priyobrato Roy" />
+        </div>
+        <div>
+          <label class="block text-[10px] text-gray-500 uppercase">Registered Mobile Number *</label>
+          <input type="tel" id="login-mobile-input" required class="w-full mt-1 border rounded-xl px-3 py-2 bg-slate-50" placeholder="e.g. 9876543210" />
+        </div>
+        
+        <button type="submit" class="w-full bg-red-650 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl cursor-pointer text-xs">
+          Request Verification Code
+        </button>
+      </form>
+
+      <!-- Code verification bypass updates dynamically -->
+      <div id="otp-status-container"></div>
+    </div>
+  </div>
+
+  <!-- Core Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
